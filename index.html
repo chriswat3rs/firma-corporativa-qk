@@ -14,7 +14,7 @@
   <main class="wrap">
     <header class="page-header">
       <h1>Firma Corporativa Oficial</h1>
-      <p>Genera tu firma de correo institucional con tus datos. Lista para usarse en Outlook, Gmail y Apple Mail.</p>
+      <p>Genera tu firma de correo institucional conforme a la identidad corporativa de Quality &amp; Knowledge.</p>
     </header>
 
     <div class="grid">
@@ -35,21 +35,18 @@
           <label for="area">Área</label>
         </div>
         <div class="field">
-          <input id="correo" type="text" placeholder=" " autocomplete="email">
-          <label for="correo">Correo</label>
-        </div>
-        <div class="field">
           <input id="telPersonal" type="text" placeholder=" " autocomplete="tel">
           <label for="telPersonal">Teléfono personal (opcional)</label>
         </div>
 
         <div class="checkfield">
           <input id="waEnable" type="checkbox" aria-controls="waField">
-          <label for="waEnable">Agregar WhatsApp a la firma</label>
+          <label for="waEnable">Agregar WhatsApp del área</label>
         </div>
         <div class="field" id="waField" hidden>
-          <input id="waNumero" type="text" placeholder=" ">
-          <label for="waNumero">Enlace de WhatsApp</label>
+          <input id="waNumero" type="tel" placeholder=" " autocomplete="off" aria-describedby="waHint">
+          <label for="waNumero">Número de WhatsApp del área</label>
+          <p class="hint" id="waHint">Ej. 55 1234 5678 · Solo si tu área cuenta con un número de WhatsApp.</p>
         </div>
 
         <p class="sublabel">Firma HTML · texto y enlaces clickeables</p>
@@ -62,6 +59,8 @@
           <h2 id="preview-title">Vista previa</h2>
         </div>
         <div class="stage" id="stage"></div>
+
+        <p class="tip"><b>Importante:</b> pega la firma tal cual se copió; no la edites ni la escribas a mano dentro de Outlook para conservar el formato oficial. Si ya tenías una firma anterior, elimínala o deja de usarla como predeterminada.</p>
       </section>
     </div>
   </main>

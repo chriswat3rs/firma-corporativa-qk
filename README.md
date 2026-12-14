@@ -7,11 +7,12 @@ y la pegue en **Outlook, Gmail o Apple Mail**.
 
 ## Cómo se usa
 
-1. Abre la página y llena tus datos (nombre, puesto, área, correo y, si quieres, teléfono personal).
-2. Opcional: marca **Agregar WhatsApp a la firma** y escribe tu número.
-   Si lo dejas vacío se usa el teléfono de Q&K.
+1. Abre la página y llena tus datos (nombre, puesto, área y, si quieres, teléfono personal).
+2. Opcional: si tu área tiene WhatsApp, marca **Agregar WhatsApp del área** y escribe el número
+   (por ejemplo `55 1234 5678`; a los números de 10 dígitos se les agrega la lada 52).
 3. Revisa la vista previa y pulsa **Copiar firma (HTML)**.
-4. Pégala en la configuración de firma de tu cliente de correo.
+4. Pégala tal cual en la configuración de firma de tu cliente de correo, sin editarla a mano.
+   Si ya tenías una firma anterior, elimínala o deja de usarla como predeterminada.
 
 ## Estructura del proyecto
 
@@ -33,7 +34,8 @@ Casi todo se cambia en **`js/config.js`**:
 
 | Quiero cambiar…                    | Dónde                                   |
 | ---------------------------------- | --------------------------------------- |
-| Teléfono de Q&K                    | `telefonoQK`                            |
+| Teléfono de oficina de Q&K         | `telefonoQK`                            |
+| Lada que se agrega al WhatsApp     | `waLada`                                |
 | Sitio web, LinkedIn o YouTube      | `webUrl`, `linkedin`, `youtube`         |
 | Colores del nombre, puesto, etc.   | `cName`, `cRole`, `cSub`, `cLink`, `cSep` |
 | Tamaño del logo o de los iconos    | `logoW`, `logoH`, `iconSize`            |

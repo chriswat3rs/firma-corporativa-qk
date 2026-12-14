@@ -22,20 +22,26 @@ function digitsOnly(value, keepPlus) {
   return String(value).replace(keepPlus ? /[^0-9+]/g : /[^0-9]/g, "");
 }
 
+/** Número para wa.me: solo dígitos; si tiene 10 dígitos se le agrega la lada (52). */
+function whatsappDigits(value) {
+  const digits = digitsOnly(value);
+  return digits.length === 10 ? CONFIG.waLada + digits : digits;
+}
+
 /** URL absoluta y pública de una imagen de assets/img. */
 function assetUrl(path) {
   const isWeb = /^https?:$/.test(window.location.protocol);
   return new URL(path, isWeb ? document.baseURI : CONFIG.publicBaseUrl).href;
 }
 
-/** Fila de texto (teléfono, correo…). */
+/** Fila de texto (teléfonos). */
 function textRow(inner) {
   return `<tr><td style="font-family:${FONT_FAMILY};font-size:14px;line-height:20px;white-space:nowrap;color:${CONFIG.cLink};">${inner}</td></tr>`;
 }
 
 /** Enlace con icono pequeño a la izquierda del texto. */
-function iconLink(href, icon, w, h, text) {
-  return `<a href="${href}" style="color:${CONFIG.cLink};text-decoration:none;white-space:nowrap;"><img src="${assetUrl(icon)}" width="${w}" height="${h}" alt="" style="display:inline-block;vertical-align:middle;border:0;margin:0 5px 2px 0;">${text}</a>`;
+function iconLink(href, icon, w, h, text, alt = "") {
+  return `<a href="${href}" style="color:${CONFIG.cLink};text-decoration:none;white-space:nowrap;"><img src="${assetUrl(icon)}" width="${w}" height="${h}" alt="${alt}" style="display:inline-block;vertical-align:middle;border:0;margin:0 5px 2px 0;">${text}</a>`;
 }
 
 /** Celda con icono de red social. */
@@ -45,7 +51,7 @@ function socialCell(href, icon, alt) {
 
 /**
  * Devuelve el HTML completo de la firma.
- * @param {{nombre:string, puesto:string, area:string, correo:string,
+ * @param {{nombre:string, puesto:string, area:string,
  *          telPersonal:string, waNumero:string}} d
  */
 function buildSignature(d) {
@@ -53,22 +59,17 @@ function buildSignature(d) {
   const nombre = escapeHtml(d.nombre);
   const puesto = escapeHtml(d.puesto);
   const area   = escapeHtml(d.area);
-  const correo = (d.correo || CONFIG.correoDefault).trim();
 
   const telPersonalRow = d.telPersonal
     ? textRow(iconLink(`tel:${digitsOnly(d.telPersonal, true)}`, img.phone, 14, 14, escapeHtml(d.telPersonal)))
     : "";
 
-  const telQKRow = textRow(
-    iconLink(`tel:${digitsOnly(CONFIG.telefonoQK, true)}`, img.phone, 14, 14, escapeHtml(CONFIG.telefonoQK))
+  const telOficinaRow = textRow(
+    iconLink(`tel:${digitsOnly(CONFIG.telefonoQK, true)}`, img.office, 14, 14, escapeHtml(CONFIG.telefonoQK), "Oficina")
   );
 
-  const correoRow = correo
-    ? textRow(iconLink(`mailto:${escapeHtml(correo)}`, img.email, 16, 12, escapeHtml(correo)))
-    : "";
-
   const whatsappCell = d.waNumero
-    ? socialCell(`https://wa.me/${digitsOnly(d.waNumero)}`, img.whatsapp, "WhatsApp")
+    ? socialCell(`https://wa.me/${whatsappDigits(d.waNumero)}`, img.whatsapp, "WhatsApp")
     : "";
 
   return `
@@ -82,8 +83,7 @@ function buildSignature(d) {
             <tr><td style="font-family:${FONT_FAMILY};font-size:15px;font-weight:600;color:${CONFIG.cRole};line-height:19px;padding:0 0 3px;white-space:nowrap;">${puesto}</td></tr>
             <tr><td style="font-family:${FONT_FAMILY};font-size:14px;color:${CONFIG.cSub};line-height:18px;padding:0 0 13px;white-space:nowrap;">${area}</td></tr>
             ${telPersonalRow}
-            ${telQKRow}
-            ${correoRow}
+            ${telOficinaRow}
             <tr><td style="padding:4px 0 0;">
               <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;"><tr>
                 ${socialCell(CONFIG.webUrl, img.website, "Sitio web")}

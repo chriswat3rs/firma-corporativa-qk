@@ -6,22 +6,20 @@
 (function () {
   const $ = (id) => document.getElementById(id);
 
-  const TEXT_FIELDS = ["nombre", "puesto", "area", "correo", "telPersonal", "waNumero"];
+  const TEXT_FIELDS = ["nombre", "puesto", "area", "telPersonal", "waNumero"];
   const PLACEHOLDERS = { nombre: "Nombre y Apellido", puesto: "Puesto", area: "Área" };
 
   /** Lee el formulario y devuelve los datos para la firma. */
   function currentData() {
     const value = (id) => $(id).value.trim();
-    const waTyped = value("waNumero");
 
     return {
       nombre:      value("nombre") || PLACEHOLDERS.nombre,
       puesto:      value("puesto") || PLACEHOLDERS.puesto,
       area:        value("area")   || PLACEHOLDERS.area,
-      correo:      value("correo"),
       telPersonal: value("telPersonal"),
-      // Si se activa WhatsApp sin escribir número, se usa el teléfono de Q&K
-      waNumero:    $("waEnable").checked ? (waTyped || CONFIG.telefonoQK) : ""
+      // El WhatsApp del área solo aparece si está activado y tiene número
+      waNumero:    $("waEnable").checked ? value("waNumero") : ""
     };
   }
 

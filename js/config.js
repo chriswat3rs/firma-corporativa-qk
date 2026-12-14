@@ -6,8 +6,8 @@
 
 const CONFIG = {
   /* ---------- Datos de la empresa ---------- */
-  telefonoQK:    "+52 55 5574 6574",   // Teléfono fijo de Q&K
-  correoDefault: "",                   // Correo por defecto si el colaborador no escribe uno
+  telefonoQK:    "+52 55 5574 6574",   // Teléfono de oficina de Q&K
+  waLada:        "52",                 // Lada que se agrega a un WhatsApp de 10 dígitos
   webUrl:        "https://qacg.com/",
   linkedin:      "https://www.linkedin.com/company/quality-%26-knowledge-on-it-services",
   youtube:       "https://www.youtube.com/@qualityknowledgeonitservic7626",
@@ -23,8 +23,8 @@ const CONFIG = {
   publicBaseUrl: "https://chriswat3rs.github.io/firma-corporativa-qk/",
   images: {
     logo:     "assets/img/logo-qk.gif",
-    phone:    "assets/img/icon-phone.png",
-    email:    "assets/img/icon-email.png",
+    phone:    "assets/img/icon-phone.png",    // Teléfono personal
+    office:   "assets/img/icon-office.png",   // Teléfono de oficina
     website:  "assets/img/icon-website.png",
     linkedin: "assets/img/icon-linkedin.png",
     youtube:  "assets/img/icon-youtube.png",
@@ -41,6 +41,6 @@ const CONFIG = {
   cName: "#1F2937",   // Nombre
   cRole: "#0098E5",   // Puesto
   cSub:  "#5B6575",   // Área
-  cLink: "#5B6575",   // Teléfonos y correo
+  cLink: "#5B6575",   // Teléfonos
   cSep:  "#DDE5ED"    // Línea separadora junto al logo
 };
